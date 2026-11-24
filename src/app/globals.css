@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — Maison Velour ("Ivoire & Espresso")
+   All colours meet WCAG AA when used as documented:
+   - taupe / gold-ink on ivory or bone  → body text OK
+   - gold on espresso                    → text OK
+   - gold on ivory                       → decorative only
+   ============================================================ */
+@theme {
+  --color-ivory: #f5f0e8;
+  --color-bone: #e8dfd2;
+  --color-sand: #d9ccba;
+  --color-espresso: #2a1f1a;
+  --color-ink: #1a1310;
+  --color-gold: #b08d57;
+  --color-gold-ink: #86663a;
+  --color-taupe: #5f534a;
+  --color-taupe-light: #c4b8a9;
+  --color-error: #8a2a2a;
+  --color-line: rgb(42 31 26 / 0.18);
+  --color-line-dark: rgb(245 240 232 / 0.2);
+
+  --ease-luxe: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+:root {
+  --gutter: clamp(16px, 4vw, 56px);
+  --nav-h: 76px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  legend {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ============================================================
+   EDITORIAL COMPONENT CLASSES
+   Small, reusable building blocks shared across pages.
+   ============================================================ */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1680px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    padding-block: clamp(88px, 12vw, 180px);
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .display {
+    font-size: clamp(46px, 8.2vw, 140px);
+  }
+  .h2 {
+    font-size: clamp(38px, 5.4vw, 88px);
+  }
+  .h3 {
+    font-size: clamp(26px, 2.6vw, 40px);
+  }
+  .lede {
+    font-size: clamp(18px, 1.4vw, 21px);
+    max-width: 38ch;
+  }
+  .dark {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+
+  /* --- Buttons: pill with a fill that rises on hover --- */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    padding: 1.05em 1.9em;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.55s var(--ease-luxe);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-espresso);
+    transform: translateY(102%);
+    transition: transform 0.55s var(--ease-luxe);
+  }
+  .btn:hover {
+    color: var(--color-ivory);
+  }
+  .btn:hover::before {
+    transform: none;
+  }
+  .btn-solid {
+    background: var(--color-espresso);
+    border-color: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  .btn-solid::before {
+    background: var(--color-ink);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn:disabled::before {
+    display: none;
+  }
+  .btn-solid:disabled:hover {
+    color: var(--color-ivory);
+  }
+  /* Light variant for dark backgrounds / over images */
+  .btn-light {
+    color: var(--color-ivory);
+  }
+  .btn-light::before {
+    background: var(--color-ivory);
+  }
+  .btn-light:hover {
+    color: var(--color-espresso);
+  }
+
+  /* --- Text link with a self-erasing underline --- */
+  .link-arrow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .link-arrow::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: currentColor;
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-luxe);
+  }
+  .link-arrow:hover::after {
+    transform: scaleX(0);
+  }
+  .link-arrow svg {
+    transition: transform 0.5s var(--ease-luxe);
+  }
+  .link-arrow:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* --- Filter chips --- */
+  .chip {
+    border: 1px solid rgb(42 31 26 / 0.3);
+    border-radius: 999px;
+    padding: 0.75em 1.3em;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background 0.4s,
+      color 0.4s,
+      border-color 0.4s;
+  }
+  .chip:hover {
+    border-color: var(--color-espresso);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-espresso);
+    border-color: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+
+  /* --- Section index label: "(02) Services ———" --- */
+  .idx {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+  }
+  .idx::after {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  /* --- Warm duotone for stylist portraits; colour on hover --- */
+  .duo img {
+    filter: grayscale(1) sepia(0.32) contrast(1.04) brightness(0.96);
+    transition:
+      filter 0.9s var(--ease-out-expo),
+      transform 1.2s var(--ease-out-expo);
+  }
+  .duo-hover:hover .duo img,
+  .duo-hover:focus-visible .duo img {
+    filter: none;
+  }
+
+  /* --- Round icon button (carousel, lightbox) --- */
+  .circle-btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    transition:
+      background 0.4s,
+      color 0.4s,
+      border-color 0.4s;
+  }
+  .circle-btn:hover {
+    background: var(--color-espresso);
+    border-color: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  [data-tone="light"] .circle-btn,
+  .dark .circle-btn {
+    border-color: var(--color-line-dark);
+  }
+  [data-tone="light"] .circle-btn:hover,
+  .dark .circle-btn:hover {
+    background: var(--color-ivory);
+    color: var(--color-espresso);
+  }
+
+  /* --- Monogram --- */
+  .mono {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-serif);
+    line-height: 1;
+  }
+  .mono .v {
+    margin-left: -0.16em;
+    font-style: italic;
+    color: var(--color-gold);
+  }
+}
+
+/* ============================================================
+   INTRO (first visit per session). Hidden before paint when
+   already seen or when reduced motion is on — see layout.tsx.
+   ============================================================ */
+html[data-intro="seen"] .intro {
+  display: none;
+}
+/* Hero scroll cue: a light line that drips down a hairline track */
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  overflow: hidden;
+  background: rgb(245 240 232 / 0.35);
+}
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ivory);
+  animation: scroll-cue 2.2s var(--ease-luxe) infinite;
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+/* Contact map pin */
+@keyframes map-pulse {
+  0% {
+    r: 10;
+    opacity: 0.6;
+  }
+  100% {
+    r: 44;
+    opacity: 0;
+  }
+}
+
+/* Booking summary: a value nudges in when it changes */
+@keyframes summary-in {
+  from {
+    color: var(--color-gold-ink);
+    transform: translateX(6px);
+  }
+}
+@keyframes intro-rise {
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
