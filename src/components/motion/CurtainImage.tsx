@@ -17,7 +17,14 @@ type Props = {
   priority?: boolean;
 };
 
-/** Image revealed by a curtain wipe from below, with a slow settle-in zoom. */
+/**
+ * Image revealed by a curtain wipe from below, with a slow settle-in zoom.
+ *
+ * Structure matters: the OUTER element is what we watch for "in view", and it is
+ * never clipped. The clip-path lives on an INNER layer. (Chrome's
+ * IntersectionObserver treats a fully clipped element as invisible, so watching the
+ * clipped element itself would never fire and the image would stay hidden.)
+ */
 export function CurtainImage({ src, alt, sizes, className, imgClassName, delay = 0, priority }: Props) {
   const reduce = useReducedMotion();
   const img = (
@@ -36,24 +43,23 @@ export function CurtainImage({ src, alt, sizes, className, imgClassName, delay =
   if (reduce) return <div className={clsx("relative overflow-hidden", className)}>{img}</div>;
 
   return (
-    <motion.div
-      className={clsx("relative overflow-hidden", className)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
-      variants={{
-        hidden: { clipPath: "inset(100% 0% 0% 0%)" },
-        show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.4, ease: easeLuxe, delay } },
-      }}
-    >
+    <motion.div className={clsx("relative", className)} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
       <motion.div
-        className="absolute inset-0"
+        className="absolute inset-0 overflow-hidden"
         variants={{
-          hidden: { scale: 1.16 },
-          show: { scale: 1, transition: { duration: 2, ease: easeOutExpo, delay } },
+          hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+          show: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 1.4, ease: easeLuxe, delay } },
         }}
       >
-        {img}
+        <motion.div
+          className="absolute inset-0"
+          variants={{
+            hidden: { scale: 1.16 },
+            show: { scale: 1, transition: { duration: 2, ease: easeOutExpo, delay } },
+          }}
+        >
+          {img}
+        </motion.div>
       </motion.div>
     </motion.div>
   );

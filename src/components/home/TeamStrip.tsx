@@ -21,10 +21,12 @@ export function TeamStrip() {
           </LinkArrow>
         </div>
 
+        {/* The whole row reveals together: on phones it scrolls sideways, and per-card
+            reveals would never fire for cards that start off-screen to the right. */}
+        <Reveal>
         <ul className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:items-start lg:gap-6 lg:overflow-visible lg:px-0">
-          {stylists.map((s, i) => (
+          {stylists.map((s) => (
             <li key={s.id} className="w-[min(240px,62vw)] shrink-0 snap-start lg:w-auto lg:even:mt-[clamp(40px,6vw,96px)]">
-              <Reveal delay={i * 0.08}>
                 <Link href={`/team#${s.id}`} className="duo-hover group block">
                   <figure className="duo relative mb-4 aspect-[3/4] overflow-hidden">
                     <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 18vw, 240px" placeholder="blur" className="object-cover group-hover:scale-[1.04]" />
@@ -34,10 +36,10 @@ export function TeamStrip() {
                     {s.firstName} <em>{s.lastName}</em>
                   </h3>
                 </Link>
-              </Reveal>
             </li>
           ))}
         </ul>
+        </Reveal>
       </div>
     </section>
   );
