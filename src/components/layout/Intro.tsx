@@ -23,7 +23,9 @@ export function Intro() {
   useEffect(() => {
     if (document.documentElement.dataset.intro === "seen") return;
     document.body.style.overflow = "hidden";
-    const t = window.setTimeout(finish, 2600);
+    // The CSS letter animation starts at first paint, but this effect only runs once
+    // JavaScript has loaded. Measure from page start so the lift always follows the logo.
+    const t = window.setTimeout(finish, Math.max(400, 2600 - performance.now()));
     return () => window.clearTimeout(t);
   }, [finish]);
 

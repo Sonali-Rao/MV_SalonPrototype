@@ -364,9 +364,11 @@ html[data-intro="seen"] .intro {
     transform: translateX(6px);
   }
 }
+/* Tailwind v4's translate-y-* sets the CSS `translate` property (not `transform`),
+   so the rise must animate `translate` back to none. */
 @keyframes intro-rise {
   to {
-    transform: none;
+    translate: none;
   }
 }
 @keyframes intro-fade {
